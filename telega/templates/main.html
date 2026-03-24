@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+    <title>home</title>
+</head>
+
+<style>
+
+   
+</style>
+<body>
+    
+<div class="header">
+    <div class="info"><p>telega</p></div>
+    <div class="name"><h4>NAME</h4></div>
+    <div class="log_info">
+        {% if login_status == True %}
+        <p>You are loged in</p>
+        {% else %}
+        <p>You are not logged in</p>
+        {% endif %}
+    </div>
+    <div class="sidebar">
+        <button id="open_sidebar" onclick="sidebar()"><p>≡</p></button>
+    </div>
+</div>
+<div id="menu">
+    <a href="{{ url_for('login') }}">login</a>
+    <a href="{{ url_for('register') }}">register</a>
+    <a href="{{ url_for('tovar1') }}">tovar1</a>
+    <div class="log_info_sidebar">
+        {% if login_status == True %}
+        <p>You are loged in</p>
+        {% else %}
+        <p>You are not logged in</p>
+        {% endif %}
+    </div>
+</div>
+<div class="page_name"><p>main page</p></div>
+<hr>
+    <div class="galery">
+        <div id="prevButton"><img class="carButton" src="{{ url_for('static', filename='arrowleft.png') }}"></div> 
+        <div class="carusel">
+            <div id="slider">
+                {% for i in range(5) %}
+                <div class="slide">
+                    <img class="carusel_img" src="{{ url_for('static', filename='happy_cat.png') }}" alt="">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div id="nextButton"><img class="carButton" src="{{ url_for('static', filename='arrowright.png') }}">
+        </div>
+    </div>
+<hr>
+<div class="about_me">
+    <img src="{{ url_for('static', filename='happy_cat.png') }}" alt="">
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+</div>
+<hr>
+<div class="tovar_showcase">
+
+    <div class="tovar_item">
+        <img src="{{ url_for('static', filename='happy_cat.png') }}">
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+    </div>
+
+    <div class="tovar_item reverse">
+        <img src="{{ url_for('static', filename='happy_cat.png') }}">
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+    </div>
+
+    <div class="tovar_item">
+        <img src="{{ url_for('static', filename='happy_cat.png') }}">
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+    </div>
+
+    <div class="tovar_item reverse">
+        <img src="{{ url_for('static', filename='happy_cat.png') }}">
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+    </div>
+
+</div>
+
+<hr>
+<div class="click_me">
+    <div class="cblock" id="cblock1">
+        <a href="{{ url_for('tovar1') }}">tovar1</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+    </div>
+    <div class="cblock" id="cblock2">
+        <a href="{{ url_for('tovar1') }}">tovar2</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+    </div>
+    <div class="cblock" id="cblock3">
+        <a href="{{ url_for('tovar1') }}">tovar3</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+    </div>
+    <div class="cblock" id="cblock4">
+        <a href="{{ url_for('tovar1') }}">tovar4</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+    </div>
+</div>
+<hr>
+<footer>
+    <p>info</p>
+    <p>zsdgzsdg</p>
+</footer>
+
+
+
+
+
+
+</body>
+<script>
+
+    function sidebar() {
+        const menu = document.getElementById("menu");
+        menu.classList.toggle("active");
+    }
+
+    let cblock1 = document.getElementById("cblock1");
+    let cblock2 = document.getElementById("cblock2");
+    let cblock3 = document.getElementById("cblock3");
+    let cblock4 = document.getElementById("cblock4");
+
+
+
+
+
+
+    let slides = document.querySelectorAll(".slide");
+    let currentIndex = 0;
+    let prevButton = document.getElementById("prevButton"); 
+    let nextButton = document.getElementById("nextButton");
+    slides[0].classList.add("active");
+
+    prevButton.addEventListener("click", () => {
+        slides [currentIndex].classList.remove("active");
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length; 
+        slides [currentIndex].classList.add("active");
+    });
+    nextButton.addEventListener("click", () => {
+        slides[currentIndex].classList.remove("active");
+        currentIndex = (currentIndex + 1) % slides.length; slides[currentIndex].classList.add("active");
+        slides[currentIndex].classList.add("active");
+    });
+
+</script>
+</html>

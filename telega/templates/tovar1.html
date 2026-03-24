@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+    <title>home</title>
+</head>
+<body>
+
+    <div class="header">
+        <div class="info"><p>telega</p></div>
+        <div class="name"><h4>NAME</h4></div>
+        <div class="log_info">
+            {% if login_status == True %}
+            <p>You are loged in</p>
+            {% else %}
+            <p>You are not logged in</p>
+            {% endif %}
+        </div>
+        <div class="sidebar">
+            <button id="open_sidebar" onclick="sidebar()"><p>≡</p></button>
+        </div>
+    </div>
+    <div id="menu">
+        <a href="{{ url_for('login') }}">login</a>
+        <a href="{{ url_for('register') }}">register</a>
+        <a href="{{ url_for('tovar1') }}">tovar1</a>
+        <div class="log_info_sidebar">
+            {% if login_status == True %}
+            <p>You are loged in</p>
+            {% else %}
+            <p>You are not logged in</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="page_name"><p>tovar1</p></div>
+
+
+
+
+
+    <div class="tovary">
+        {% for i in x %}
+        <div class="tovar">
+            <img src="{{ url_for('static', filename='happy_cat.png') }}" alt="" class="tovar_img">
+            <div class="tovar_text">
+                <h3 class="tovar_name">{{i.name}}</h3>
+                <p class="tovar_description">{{i.short_description}}</p>
+                <a class="check_tovar" id="tovar_{{i.id}}">Check the product</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div id="tovar_open">
+        <div id="tovar_disp">
+            <img src="{{ url_for('static', filename='happy_cat.png') }}" alt="" class="tovar_img">
+            <div class="tovar_text">
+                <h3 id="tovar_name_open"></h3>
+                <p id="tovar_description_open"></p>
+                <div class="tovar_open_buttons">
+                    <a id="check_tovar_open">Check the product</a>
+                    <a id="check_tovar_close">Close the product</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function myFunc(vars) {
+        return vars;
+    }
+
+    function sidebar() {
+        const menu = document.getElementById("menu");
+        menu.classList.toggle("active");
+    }
+
+
+    
+    let x = myFunc({{ x|tojson }});
+    let check_tovar = document.getElementsByClassName("check_tovar");
+    let tovar_open = document.getElementById("tovar_open");
+    for (let i = 0; i < check_tovar.length; i++) {
+        check_tovar[i].addEventListener("click", () => {
+            tovar_open.classList.toggle("active");
+            document.getElementById("tovar_name_open").innerHTML = x[i].name
+            document.getElementById("tovar_description_open").innerHTML = x[i].description
+        });
+    }
+    let check_tovar_close = document.getElementById("check_tovar_close");
+    check_tovar_close.addEventListener("click", () => {
+            tovar_open.classList.toggle("active");
+    })
+
+</script>
+</html>
