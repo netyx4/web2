@@ -1,0 +1,316 @@
+body {
+    background: linear-gradient(0deg, #0a0d14 0%, #0f1b2e 100%);
+    color: #eaf1ff;
+}
+
+button {
+    color: #eaf1ff;
+}
+
+.about_me,
+.click_me {
+    background: linear-gradient(180deg, #0f1b2e 0%, #0a0d14 100%);
+}
+
+a {
+    color: #8fb3ff;
+}
+
+hr {
+    background-color: #1e355e;
+}
+
+.header {
+    background-color: #05070d;
+    border-bottom: 1px solid #1e355e;
+}
+
+#menu {
+    background-color:#05070d;
+    border-left: 1px solid #1e355e;
+}
+
+.page_name {
+    background: linear-gradient(90deg, #0f1b2e, #1b3c7a);
+    border-bottom: 1px solid #1e355e;
+}
+
+#slider {
+    border: 2px solid #1e355e;
+    background-color: #05070d;
+}
+
+.carusel_img {
+    filter: brightness(0.9) contrast(1.05);
+}
+
+.about_me {
+    background: #0a0d14;
+}
+
+.about_me p {
+    color: #cdd9ff;
+}
+
+.tovar_item p {
+    background: #05070d;
+    color: #eaf1ff;
+    border: 1px solid #1e355e;
+}
+
+.tovar_item img {
+    border: 1px solid #1e355e;
+}
+
+.click_me .cblock {
+    background:#05070d;
+    border-color: #1e355e;
+}
+
+footer {
+    background-color: #05070d;
+    border-top: 1px solid #1e355e;
+}
+/*------------------------------------------------------------------------------------------------------------tovary----------------------------------------------------------------------------------------------------------- */
+
+.tovary {
+    display: flex;
+    flex-wrap: wrap;
+}
+.tovar {
+	background: rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: row;
+    border-radius: 15px;
+    margin: 20px;
+    padding: 20px;
+    max-width: 900px;
+}
+.tovar_img {
+    width: 100%;
+    height: auto;
+}
+
+
+body.no-scroll {
+    overflow: hidden;
+}	
+
+.tovar_text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.tovar_name {
+    margin:0;
+    height: 50px;
+}
+.tovar_description {
+    margin:0;
+    height: 50px;
+}
+.tovar_text a {
+    border-color: blueviolet;
+    border-radius: 11px;
+    padding: 12px;
+    background-color: blueviolet;
+    user-select: none;
+    cursor: pointer;
+}
+
+
+
+
+#tovar_open {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#tovar_open.active {
+   display: flex;
+   place-items: center;
+}
+
+#tovar_disp{
+    display: flex;
+    flex-direction: row;
+    background-color: rgb(170, 125, 211);
+    border-radius: 15px;
+    max-width: 90%;
+    max-height: 90%;
+    padding: 20px;
+}
+
+#description_tovar_open {
+    font-size: 2vw;
+}
+.buttons_tovar_open {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.buttons_tovar_open a {
+    margin: 10px;
+}
+
+
+/*------------------------------------------------------------------------------------------------------------tovar----------------------------------------------------------------------------------------------------------- */
+
+
+.specific_tovar {
+    display: flex;
+    flex-direction: row;
+}
+.specific_tovar_text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.specific_tovar_price  {
+    padding: 20px;
+    background-color: rgb(182, 124, 207);
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+@media only screen and (min-width: 768px) and (max-width:992px){
+body {
+    font-size: 20px;
+}
+
+.header {
+    padding: 10px 3%;
+}
+
+
+#menu {
+    width: 200px;
+    right: -200px;
+}
+
+
+.about_me {
+    flex-direction: column;
+}
+
+.about_me img, .about_me p {
+    width: 100%;
+}
+
+
+.click_me {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 40px 0;
+}
+
+.click_me .cblock {
+    width: 40%;
+    height: auto;
+}
+
+
+#slider {
+    height: 300px;
+}
+
+
+td p {
+    width: 100%;
+}
+}
+@media only screen and (max-width: 768px){
+	
+
+body {
+    font-size: 16px;
+}
+
+
+.header {
+    flex-direction: column;
+    padding: 10px 0;
+}
+
+.header .info,
+.header .name,
+.header .log_info,
+.sidebar {
+    width: 100%;
+}
+.tovar_item {
+    flex-direction: column;
+    text-align: center;
+}
+
+.tovar_item.reverse {
+    flex-direction: column;
+}
+
+.tovar_item img,
+.tovar_item p {
+    width: 100%;
+}
+
+#menu {
+    width: 80%;
+    right: -80%;
+    top: 0;
+}
+
+
+.about_me {
+    flex-direction: column;
+    padding: 30px 5%;
+}
+
+.about_me img,
+.about_me p {
+    width: 100%;
+}
+
+
+#slider {
+    height: 220px;
+}
+
+
+.galery #prevButton,
+.galery #nextButton {
+    width: 15%;
+}
+
+
+.click_me {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 0;
+}
+
+.click_me .cblock {
+    width: 80%;
+    height: auto;
+}
+
+
+td p {
+    width: 100%;
+    padding: 20px;
+}
+
+}
+

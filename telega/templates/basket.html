@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+    <title>home</title>
+</head>
+
+<style>
+
+   
+</style>
+<body>
+    
+<div class="header">
+    <div class="info"><p>telega</p></div>
+    <div class="name"><h4>NAME</h4></div>
+    <div class="log_info">
+        {% if login_status == True %}
+        <p>You are loged in</p>
+        {% else %}
+        <p>You are not logged in</p>
+        {% endif %}
+    </div>
+    <div class="sidebar">
+        <button id="open_sidebar" onclick="sidebar()"><p>≡</p></button>
+    </div>
+</div>
+<div id="menu">
+    <a href="{{ url_for('login') }}">login</a>
+    <a href="{{ url_for('register') }}">register</a>
+    <a href="{{ url_for('tovar1') }}">tovar1</a>
+    <a href="{{ url_for('main') }}">menu</a>
+    <a href="{{ url_for('basket') }}">basket</a>
+    <div class="log_info_sidebar">
+        {% if login_status == True %}
+        <p>You are loged in</p>
+        {% else %}
+        <p>You are not logged in</p>
+        {% endif %}
+    </div>
+</div>
+<div class="page_name"><p>basket</p></div>
+
+<div class="basket_items">
+    {% for i in x %}
+    <div class="basket_item">
+        <p class="basket_item_name">{{i.name}}</p>
+        <p class="basket_item_price">{{i.price}}</p>
+        <p class="basket_item_description">{{i.short_description}}</p>
+        <img class="basket_item_img" src="{{ url_for('static', filename='happy_cat.png') }}" alt="">
+        <button class="basket_item_delete">Delete item</button>
+    </div>
+    {% endfor %}
+</div>
+
+
+</body>
+<script>
+function sidebar() {
+    const menu = document.getElementById("menu");
+    menu.classList.toggle("active");
+}
+function myFunc(vars) {
+    return vars;
+}
+let x = myFunc({{ x|tojson }});
+console.log(x)
+
+let basket_item_delete = document.getElementsByClassName("basket_item_delete");
+    for (let i = 0; i < basket_item_delete.length; i++) {
+        basket_item_delete[i].addEventListener("click", () => {
+            name = x[i].id
+            document.cookie = name+'=; Max-Age=0; path=/basket; domain=' + "127.0.0.1"
+            window.location.reload();
+        });
+    }
+
+"10=a,,200,,Lorem ipsum dolor sit amet, consectetuer..."
+
+
+
+</script>
+</html>

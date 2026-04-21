@@ -175,7 +175,7 @@ def short_description(text):
 def tovar1():
     #("name","type_tovar", "price","img","desription","dop_info","availeble")
     x = [i for i in tovar.query.filter_by(type_tovar=1).all()]
-    x = [{"id": i, "name": x[i].name, "description": x[i].description, "short_description": short_description(x[i].description)} for i in range(len(x))]
+    x = [{"id": "1"+str(i), "name": x[i].name, "img": x[i].img, "description": x[i].description, "short_description": short_description(x[i].description)} for i in range(len(x))]
     return render_template("tovar1.html", x=x)
 """
 @app.route('/tovar2')
@@ -190,6 +190,23 @@ def tovar3():
 def tovar4():
     return render_template("tovar4.html")
 """
+@app.route('/tovar/<element>',methods=["GET","POST"])
+def tovar_page(element):
+    x = tovar.query.filter_by(type_tovar=int(element[0]), id=int(element[1:]))[0]
+    x = {"id": element,"name": x.name, "short_description": short_description(x.description), "description": x.description, "price": x.price, "img": x.img, "dop_info": x.dop_info}
+    
+    return render_template("tovar.html", x=x)
+
+@app.route('/basket')
+def basket():
+    cookies = list(request.cookies.keys())
+    spisok = []
+    for i in range(len(cookies)):
+        x = tovar.query.filter_by(type_tovar=int(cookies[i][0]), id=int(cookies[i][1:]))[0]
+        spisok.append({"id": cookies[i],"name": x.name, "short_description": short_description(x.description), "description": x.description, "price": x.price, "img": x.img, "dop_info": x.dop_info})
+
+    return render_template("basket.html", x=spisok)
+
 @app.route('/buy')
 def buy():
     return render_template("buy.html")

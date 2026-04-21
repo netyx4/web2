@@ -27,6 +27,8 @@
         <a href="{{ url_for('login') }}">login</a>
         <a href="{{ url_for('register') }}">register</a>
         <a href="{{ url_for('tovar1') }}">tovar1</a>
+        <a href="{{ url_for('main') }}">menu</a>
+        <a href="{{ url_for('basket') }}">basket</a>
         <div class="log_info_sidebar">
             {% if login_status == True %}
             <p>You are loged in</p>
@@ -59,11 +61,11 @@
         <div id="tovar_disp">
             <img src="{{ url_for('static', filename='happy_cat.png') }}" alt="" class="tovar_img">
             <div class="tovar_text">
-                <h3 id="tovar_name_open"></h3>
-                <p id="tovar_description_open"></p>
-                <div class="tovar_open_buttons">
-                    <a id="check_tovar_open">Check the product</a>
-                    <a id="check_tovar_close">Close the product</a>
+                <h3 id="name_tovar_open"></h3>
+                <p id="description_tovar_open"></p>
+                <div class="buttons_tovar_open">
+                    <a id="check_tovar_open" href="">Check the product</a>
+                    <a id="close_tovar_open">Close the product</a>
                 </div>
             </div>
         </div>
@@ -80,19 +82,27 @@
     }
 
 
+
+
+
+
+
+
     
     let x = myFunc({{ x|tojson }});
     let check_tovar = document.getElementsByClassName("check_tovar");
     let tovar_open = document.getElementById("tovar_open");
+    let check_tovar_open = document.getElementById("check_tovar_open")
     for (let i = 0; i < check_tovar.length; i++) {
         check_tovar[i].addEventListener("click", () => {
             tovar_open.classList.toggle("active");
-            document.getElementById("tovar_name_open").innerHTML = x[i].name
-            document.getElementById("tovar_description_open").innerHTML = x[i].description
+            document.getElementById("name_tovar_open").innerHTML = x[i].name
+            document.getElementById("description_tovar_open").innerHTML = x[i].description
+            document.getElementById("check_tovar_open").href = "/tovar/" + x[i].id;
         });
     }
-    let check_tovar_close = document.getElementById("check_tovar_close");
-    check_tovar_close.addEventListener("click", () => {
+    let close_tovar_open = document.getElementById("close_tovar_open");
+    close_tovar_open.addEventListener("click", () => {
             tovar_open.classList.toggle("active");
     })
 

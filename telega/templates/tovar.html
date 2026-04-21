@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+    <title>home</title>
+</head>
+<style>
+</style>
+<body>
+
+    <div class="header">
+        <div class="info"><p>telega</p></div>
+        <div class="name"><h4>NAME</h4></div>
+        <div class="log_info">
+            {% if login_status == True %}
+            <p>You are loged in</p>
+            {% else %}
+            <p>You are not logged in</p>
+            {% endif %}
+        </div>
+        <div class="sidebar">
+            <button id="open_sidebar" onclick="sidebar()"><p>≡</p></button>
+        </div>
+    </div>
+    <div id="menu">
+        <a href="{{ url_for('login') }}">login</a>
+        <a href="{{ url_for('register') }}">register</a>
+        <a href="{{ url_for('tovar1') }}">tovar1</a>
+        <a href="{{ url_for('main') }}">menu</a>
+        <a href="{{ url_for('basket') }}">basket</a>
+        <div class="log_info_sidebar">
+            {% if login_status == True %}
+            <p>You are loged in</p>
+            {% else %}
+            <p>You are not logged in</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="page_name"><p>{{x.name}}</div>
+
+    <div class="specific_tovar">
+        <img src="{{ url_for('static', filename='happy_cat.png') }}" alt="" class="specific_tovar_img">
+        <div class="specific_tovar_text">
+            <p class="specific_tovar_description">{{x.description}}</p>
+            <a id="setCookie" class="specific_tovar_price">{{x.price}} rubles</a>
+        </div>
+    </div>
+
+
+</body>
+<script>
+function myFunc(vars) {
+    return vars;
+}
+let x = myFunc({{ x|tojson }});
+
+function sidebar() {
+    const menu = document.getElementById("menu");
+    menu.classList.toggle("active");
+}
+
+let link = document.getElementById("setCookie")
+let cookie_value = "nothing"
+
+link.addEventListener("click", (event) => setCookie(x.id, cookie_value,7))
+function setCookie(cname,cvalue,exdays) {
+    const d = new Date();
+    d.setTime(d.getTime() + (exdays*24*60*60*1000));
+    let expires = "expires=" + d.toUTCString();
+    document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/basket";
+}
+
+
+
+
+
+
+</script>
+</html>

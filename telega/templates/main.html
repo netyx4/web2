@@ -15,13 +15,16 @@
 <body>
     
 <div class="header">
-    <div class="info"><p>telega</p></div>
-    <div class="name"><h4>NAME</h4></div>
+    <div class="info"><a href=""><img class="icon" src="{{ url_for('static', filename='tg.png') }}"></a>
+	
+	
+	</div>
+    <div class="name"><h4>Нумерология от Надежды</h4></div>
     <div class="log_info">
         {% if login_status == True %}
-        <p>You are loged in</p>
+        <p>Здравствуй, acc_name</p>
         {% else %}
-        <p>You are not logged in</p>
+        <p>Здравствуй, гость!</p>
         {% endif %}
     </div>
     <div class="sidebar">
@@ -29,18 +32,20 @@
     </div>
 </div>
 <div id="menu">
-    <a href="{{ url_for('login') }}">login</a>
-    <a href="{{ url_for('register') }}">register</a>
-    <a href="{{ url_for('tovar1') }}">tovar1</a>
+    <a href="{{ url_for('login') }}">Вход</a>
+    <a href="{{ url_for('register') }}">Регистрация</a>
+    <a href="{{ url_for('tovar1') }}">Консультации</a>
+    <a href="{{ url_for('main') }}">Меню</a>
+    <a href="{{ url_for('basket') }}">Корзина</a>
     <div class="log_info_sidebar">
-        {% if login_status == True %}
-        <p>You are loged in</p>
+{% if login_status == True %}
+        <p>Здравствуй, acc_name</p>
         {% else %}
-        <p>You are not logged in</p>
+        <p>Здравствуй, гость!</p>
         {% endif %}
     </div>
 </div>
-<div class="page_name"><p>main page</p></div>
+<div class="page_name"><p class="line">Главная</p></div>
 <hr>
     <div class="galery">
         <div id="prevButton"><img class="carButton" src="{{ url_for('static', filename='arrowleft.png') }}"></div> 
@@ -48,7 +53,7 @@
             <div id="slider">
                 {% for i in range(5) %}
                 <div class="slide">
-                    <img class="carusel_img" src="{{ url_for('static', filename='happy_cat.png') }}" alt="">
+                    <img class="carusel_img" src="{{ url_for('static', filename='scroller1.jpg') }}" alt="">
                 </div>
                 {% endfor %}
             </div>
@@ -58,30 +63,37 @@
     </div>
 <hr>
 <div class="about_me">
-    <img src="{{ url_for('static', filename='happy_cat.png') }}" alt="">
-    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+    <img class="pic" src="{{ url_for('static', filename='photo.jpg') }}" alt="">
+    <p>Приветствую Вас!<br> Мои консультации -  это способ узнать себя  
+	глубже и найти  верное направление движения в жизни в различных ситуациях</p>
 </div>
 <hr>
 <div class="tovar_showcase">
 
     <div class="tovar_item">
-        <img src="{{ url_for('static', filename='happy_cat.png') }}">
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
-    </div>
+        <img src="{{ url_for('static', filename='demo1.jpg') }}">
+        <p>Числа в твоей дате рождения — это не случайность, а точный код твоей жизни. 
+		Мои консультации подскажут абсолютную расшифровку, способную вывести жизнь на новый уровень</p></div>
 
     <div class="tovar_item reverse">
-        <img src="{{ url_for('static', filename='happy_cat.png') }}">
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+        <img src="{{ url_for('static', filename='demo2.jpg') }}">
+        <p>Замечали, что одни и те же ситуации повторяются снова и снова? 
+		Я раскрою скрытые причины этих циклов и показывает, как их изменить. 
+		Один разбор — и вы начнете видеть свою жизнь по-другому.</p>
     </div>
 
     <div class="tovar_item">
-        <img src="{{ url_for('static', filename='happy_cat.png') }}">
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+        <img src="{{ url_for('static', filename='demo3.jpg') }}">
+        <p>Правильные решения приходят тогда, когда ты понимаешь себя. 
+		На консультациях можно определить твои ключевые периоды, удачные даты и сильные качества. 
+		Это инструмент, который экономит время, деньги и нервы.</p>
     </div>
 
     <div class="tovar_item reverse">
-        <img src="{{ url_for('static', filename='happy_cat.png') }}">
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis asperiores provident odio esse molestiae cupiditate neque. Officiis blanditiis nam odit. Ducimus placeat, quam laboriosam esse beatae officia? Molestias, molestiae culpa?</p>
+        <img src="{{ url_for('static', filename='demo4.jpg') }}">
+        <p>Вы уже обладаете, чтобы добиться большего — нужно лишь расшифровать свой код. 
+		Нумерология дает конкретные ответы, а не абстрактные советы.
+		Сделайте шаг к осознанности и начните управлять своей жизнью</p>
     </div>
 
 </div>
@@ -89,26 +101,26 @@
 <hr>
 <div class="click_me">
     <div class="cblock" id="cblock1">
-        <a href="{{ url_for('tovar1') }}">tovar1</a>
-        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+        <a href="{{ url_for('tovar1') }}">Консультации</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='lower1.jpg') }}"></a>
     </div>
     <div class="cblock" id="cblock2">
-        <a href="{{ url_for('tovar1') }}">tovar2</a>
-        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+        <a href="{{ url_for('tovar1') }}">Консультации</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='lower2.jpg') }}"></a>
     </div>
     <div class="cblock" id="cblock3">
-        <a href="{{ url_for('tovar1') }}">tovar3</a>
-        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+        <a href="{{ url_for('tovar1') }}">Консультации</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='lower4.jpg') }}"></a>
     </div>
     <div class="cblock" id="cblock4">
-        <a href="{{ url_for('tovar1') }}">tovar4</a>
-        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='happy_cat.png') }}"></a>
+        <a href="{{ url_for('tovar1') }}">Консультации</a>
+        <a href="{{ url_for('tovar1') }}"><img class="tovarblock" src="{{ url_for('static', filename='lower5.jpg') }}"></a>
     </div>
 </div>
 <hr>
 <footer>
-    <p>info</p>
-    <p>zsdgzsdg</p>
+    <a href="">Юридическая информация</a>
+    <a href="">Политика конфиденцальности</a>
 </footer>
 
 
